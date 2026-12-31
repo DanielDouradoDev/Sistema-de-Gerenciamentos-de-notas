@@ -83,7 +83,32 @@ void calcularMedia (struct Aluno alunos[], int totalAlunos){
         printf("- Matricula: %s \n - Nome: %s \n - Nota 1: %.2f \n - Nota 2: %.2f \n - Média: %.2f\n", 
              alunos[i].matricula, alunos[i].nome, alunos[i].nota1, alunos[i].nota2, media);  
     }     
-}   
+}
+
+void consultarAluno(struct Aluno alunos[], int totalAlunos) {
+
+    if (totalAlunos == 0) {
+        printf("Nenhum aluno cadastrado.\n");
+        return;
+    }
+
+    char matricula[10];
+    printf("Digite a matrícula do aluno que deseja consultar: ");
+    limparBuffer(); 
+    fgets(matricula, sizeof(matricula), stdin);
+    matricula[strcspn(matricula, "\n")] = '\0'; // Remove o '\n' do final
+    
+    for (int i = 0; i < totalAlunos; i++) {
+        if (strcmp(alunos[i].matricula, matricula) == 0) {
+            printf("Aluno encontrado: %s\n", alunos[i].nome);
+            printf("Notas: %.2f, %.2f\n", alunos[i].nota1, alunos[i].nota2);
+            printf("Média: %.2f\n", (alunos[i].nota1 + alunos[i].nota2) / 2);
+            return;
+        }
+    }
+    printf("Aluno não encontrado.\n");
+}
+   
 int main() {
     setlocale(LC_ALL, "Portuguese");
     // Declaração de variáveis
@@ -95,6 +120,7 @@ int main() {
     printf("\n");
 
     do {
+        printf("\n");
         printf(" ------------- Menu ---------------\n");
         printf(" 1 - Cadastrar aluno\n");
         printf(" 2 - Exibir Todos os alunos\n");
@@ -111,7 +137,7 @@ int main() {
             opcao = -1; // força cair no default
         }
         
-
+        printf("\n");
         switch(opcao) {
             case 1:
                 cadastrarAluno(alunos, &totalAlunos);
@@ -123,7 +149,7 @@ int main() {
                 calcularMedia(alunos, totalAlunos);
                 break;
             case 4:
-                //consultarAluno();
+                consultarAluno(alunos, totalAlunos);
                 break;
             case 5:
                 //listarAprovadosReprovados();
