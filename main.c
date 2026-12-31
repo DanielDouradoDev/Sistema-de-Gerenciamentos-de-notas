@@ -17,6 +17,9 @@ void limparBuffer(void) {
 }
 void cadastrarAluno(struct Aluno alunos[], int *totalAlunos) {
     // Verifica se ainda há espaço para cadastrar mais alunos
+
+    setlocale(LC_ALL, "Portuguese");
+
     if (*totalAlunos >= MAX_ALUNOS) {
         printf("Limite de alunos atingido. Não é possível cadastrar mais alunos.\n");
         return;
@@ -24,7 +27,7 @@ void cadastrarAluno(struct Aluno alunos[], int *totalAlunos) {
     int i = *totalAlunos; // índice do próximo aluno a ser cadastrado
     limparBuffer(); // Limpa o buffer antes de ler strings
 
-    printf("Digite a matrícula do aluno: ");
+    printf("Digite a matricula do aluno: ");
     fgets(alunos[i].matricula, sizeof(alunos[i].matricula), stdin);
     alunos[i].matricula[strcspn(alunos[i].matricula, "\n")] = '\0'; // Remove o '\n' do final
 
@@ -49,6 +52,38 @@ void cadastrarAluno(struct Aluno alunos[], int *totalAlunos) {
     (*totalAlunos)++; // Incrementa o total de alunos cadastrados
 }
 
+void exibirAlunos(struct Aluno alunos[], int totalAlunos){
+    if (totalAlunos == 0) {
+        printf("Nenhum aluno cadastrado.\n");
+        return;
+    }
+
+    printf("Lista de Alunos:\n");
+    for (int i = 0; i < totalAlunos; i++) {
+        printf("====================================\n");
+        printf("Aluno %d:\n", i + 1);
+        printf("- Matricula: %s \n - Nome: %s \n - Nota 1: %.2f \n - Nota 2: %.2f\n", 
+               alunos[i].matricula, alunos[i].nome, alunos[i].nota1, alunos[i].nota2);
+        printf("====================================\n");       
+    }
+
+}
+
+void calcularMedia (struct Aluno alunos[], int totalAlunos){
+    printf("Calculando a média dos alunos...\n");
+    printf("====================================\n");
+    if (totalAlunos == 0) {
+        printf("Nenhum aluno cadastrado.\n");
+        return;
+    }
+    printf("Lista de Alunos com Média:\n");
+    for (int i = 0; i < totalAlunos; i++) {
+        float media = (alunos[i].nota1 + alunos[i].nota2) / 2;
+        printf("Aluno %d:\n", i + 1);
+        printf("- Matricula: %s \n - Nome: %s \n - Nota 1: %.2f \n - Nota 2: %.2f \n - Média: %.2f\n", 
+             alunos[i].matricula, alunos[i].nome, alunos[i].nota1, alunos[i].nota2, media);  
+    }     
+}   
 int main() {
     setlocale(LC_ALL, "Portuguese");
     // Declaração de variáveis
@@ -82,10 +117,10 @@ int main() {
                 cadastrarAluno(alunos, &totalAlunos);
                 break;
             case 2:
-               // exibirAlunos();
+                exibirAlunos(alunos, totalAlunos);
                 break;
             case 3:
-                //calcularMedia();
+                calcularMedia(alunos, totalAlunos);
                 break;
             case 4:
                 //consultarAluno();
